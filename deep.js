@@ -2374,10 +2374,30 @@ window.DEEP = {
           ["S","Shovel (PD)","Blunt, Tool","I–IV","0.5–2% of its kills dig up a crate, and crates are your weapon source. 12–68 damage, scales with Luck too."],
           ["A","Meat Tenderizer (PD)","Blunt, Medical","I–IV","15–75 damage, the strongest raw starter on this list. Scales with Melee Damage and HP Regen."],
           ["A","Crowbar (PD)","Tool","I–IV","Turrets every 18–12 kills, and each turret hit makes enemies take 10% more damage (up to 30%)."],
+          ["A","Wrench","Tool","I–IV","Places a Turret / Incendiary / Laser / Explosive Turret by tier. With Crowbar it starts the Tool set's Engineering bonus: the pair to pick for tree turrets."],
           ["B","Carbon Bow (PD)","Precise","I–IV","30–45% crit, and each arrow picks one bonus (slow, pierce, burn or landmine), weighted to your highest stat."],
           ["?","Whatever crates give","—","—","You can't choose. Keep the best eight."]
         ] },
-      { h:"Item ratings by wave", p:"General stats help whatever loadout the crates give you. S = buy on sight, C = skip.", head:ITEM_HEAD,
+      { h:"Tree turrets: the Engineering build", p:"Pocket Factory (Tier II, 75 materials, limit 1) spawns a turret beside every tree you kill. Survivor already gets extra trees and already wants Tree and Lumberjack Shirt for crates, so one purchase makes the whole crate plan deal damage.",
+        head:["Item","Rarity","Waves 1–6","Waves 7–12","Waves 13–20","Why"],
+        rows: [
+          ["Pocket Factory","II","S","S","B","+2 Engineering, and every tree you kill spawns a Turret. The build starts here."],
+          ["Tree","I","S","S","A","No limit, 15 materials. Each one is more crates and more turrets."],
+          ["Lumberjack Shirt","I","S","A","A","Trees die in one hit, so turrets go up sooner."],
+          ["Lootworm","I","S","A","B","Pet that breaks trees for you. Whether its kills trigger Pocket Factory isn't documented."],
+          ["Toolbox","III","A","S","A","+6 Engineering. The -8% Attack Speed doesn't slow turrets."],
+          ["Pile of Books","II","A","A","A","+3 Engineering, and structures can crit."],
+          ["Robot Arm","IV","—","A","A","+3 Engineering at the end of every wave; costs 1 Max HP each time."],
+          ["Laser Turret","III","A","A","A","Piercing shots for 20 (+125% Engineering)."]
+        ],
+        notes: [
+          "Each tree turret is a plain Turret: 10 (+80% Engineering) damage about every 0.73s. At 20 Engineering that's 26 a shot, or roughly 35 damage per second per turret.",
+          "Turrets ignore %Damage and your other damage stats, so don't split: buy Engineering, then survival.",
+          "Kill trees as they appear. A turret planted late barely shoots, and the wikis don't say turrets carry into the next wave.",
+          "At most 100 structures can stand at once; past that, random ones are destroyed.",
+          "The weak spots are price (75 is a lot on -25% materials) and luck of the shop. No Pocket Factory by about wave 8: go back to general stats."
+        ] },
+      { h:"Item ratings by wave", p:"For the Crate loadout build. General stats help whatever loadout the crates give you. S = buy on sight, C = skip.", head:ITEM_HEAD,
         rows: [
           ["Bag","I","S","A","B","+15 materials per crate, and crates are your weapon source."],
           ["Treasure Map (AT)","II","S","A","B","+20% chance of an extra item in a crate."],
@@ -2394,7 +2414,7 @@ window.DEEP = {
       petSection("Lootworm breaks trees for crates.", defPets({"Lootworm":"S: breaks trees and collects materials"})),
       { h:"DLC notes", notes: [ PD_NOTE ] }
     ],
-    sources: fsrc("Survivor", [[WEB + "Shovel", FW + "Shovel"], [WEB + "Boomerang", FW + "Boomerang"]])
+    sources: fsrc("Survivor", [["Brotato Wiki – Pocket Factory", WIKI + "Pocket_Factory"], ["Brotato Wiki – Structures", WIKI + "Structures"], [WEB + "Shovel", FW + "Shovel"], [WEB + "Boomerang", FW + "Boomerang"]])
   };
 
   D["Arsonist"] = {

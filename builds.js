@@ -119,7 +119,9 @@ window.BUILDS = {
  {n:"SMG",k:"r",s:"SMG",w:["SMG","SMGs at Tier II-III","Tier IV SMGs"],x:"Clean slate: commit to one damage type."},
  {n:"Slingshot",k:"r",s:"Slingshot",w:["Slingshot","Slingshots at Tier II-III","Tier IV Slingshots"],x:"Bounce wave clear."}],
 "Survivor":[
- {n:"Crate loadout",k:"r",s:"Starting extra weapon",w:["Whatever crates give","Keep the best eight","Upgrade the strongest"],x:"Weapons come only from crates; build general stats."}],
+ {n:"Crate loadout",k:"r",s:"Starting extra weapon",w:["Whatever crates give","Keep the best eight","Upgrade the strongest"],x:"Weapons come only from crates; build general stats."},
+ {n:"Tree turrets",k:"m",s:"Wrench and Crowbar",w:["Wrench and Crowbar; the Wrench places one turret, Crowbar kills add more","Keep both; add any Wrench, Crowbar or Screwdriver from crates","Best Tool weapons you found, then whatever else is strong"],x:"Survivor's extra trees feed Pocket Factory: every tree you kill becomes a turret, and it can drop a crate too. Kill trees early in the wave so the turrets have time to shoot. If Pocket Factory hasn't shown up by about wave 8, switch to Crate loadout.",
+  p:[["Engineering, Luck, Max HP","Pocket Factory, Tree, Lumberjack Shirt, Lootworm"],["Engineering, Max HP, Armor","Toolbox, Pile of Books, Laser Turret, Tree"],["Engineering, Armor, Max HP","Robot Arm, Explosive Turret, Improved Tools, Jellyshield"]]}],
 "Arsonist":[
  {n:"Molotov fire",k:"r",s:"Molotov Cocktail",w:["Molotov Cocktail","Fireball, Icicle","Tier IV Molotovs"],x:"Explosions become fire puddles."},
  {n:"Burning melee",k:"m",s:"Torch",w:["Torch","Torches; Flaming Brass Knuckles from the shop","Tier IV Torches or Flaming Brass Knuckles"],x:"Burning kills feed the puddles. Torch is the only burning melee starter."}],
