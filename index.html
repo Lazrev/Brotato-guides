@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Brotato Character Guides</title>
+<meta name="claude:search" content="Brotato tier list and build guides. Every character ranked for Danger 5, with weapon progressions, item tier lists and a deep dive each. Search characters or items and track which characters you have unlocked.">
 <meta name="description" content="Unofficial Brotato fan guide: all 74 characters ranked for solo Danger 5, with melee and ranged builds, weapon progressions and item tier lists.">
 <meta property="og:title" content="Brotato Character Guides">
 <meta property="og:description" content="Every Brotato character ranked for Danger 5, with builds, weapon progressions and item tier lists.">
@@ -1146,6 +1147,7 @@ tbody th{white-space:nowrap;font-family:var(--display);font-weight:400;font-size
     "Pacifist/0": ["mutant", "You don&rsquo;t want kills; copied Harvesting and survival items are what pay."],
     "Saver": ["mutant", "Your damage comes from banked materials and items, not weapon upgrades."],
     "Arms Dealer/0": ["mutant", "Your weapons vanish every shop, so Mecha Parts spent on them are lost."],
+    "Survivor/1": ["mutant", "Turrets do the killing, so copied Engineering and turret items beat weapon upgrades."],
     "Survivor/0": ["mutant", "Crate weapons come and go; item copies last the whole run."]
   };
   function evoFor(g, i){
@@ -1161,10 +1163,12 @@ tbody th{white-space:nowrap;font-family:var(--display);font-weight:400;font-size
     return '<p class="evo"><span class="evolab">Evolution <span class="tdlc">PD</span></span> <span class="tag evo-'+e.p+'">'+EVO_ICON[e.p]+EVO_NAME[e.p]+'</span> <span class="evowhy">'+e.why+'</span></p>';
   }
   function waveChips(s, items){ return '<span class="ilist">' + splitList(s).map(function(x){ return items ? itemChip(x) : '<span class="item">'+esc(x)+'</span>'; }).join("") + '</span>'; }
+  function wavePlan(g, b){ return b.p || [g.e, g.m, g.l]; }
   function buildPanel(g, i){
     var b = builds(g)[i];
     if(!b) return '<p>No build data yet.</p>';
-    // One table per wave band: this build's weapons next to the character's stat and item priorities.
+    // One table per wave band: this build's weapons next to its own stat and item priorities (b.p), or the character's.
+    var p = wavePlan(g, b);
     function row(label, w, p){ return '<tr><th scope="row">'+label+'</th><td data-label="Weapons">'+tierMarks(w)+'</td>'
       + '<td data-label="Stats" class="witems wstats">'+waveChips(p[0])+'</td><td data-label="Items" class="witems">'+waveChips(p[1], true)+'</td></tr>'; }
     return '<div class="bhead"><h4>'+esc(b.n)+'</h4><span class="tag kind-'+b.k+'">'+KIND[b.k].toUpperCase()+'</span></div>'
@@ -1175,7 +1179,7 @@ tbody th{white-space:nowrap;font-family:var(--display);font-weight:400;font-size
       + '<h4 class="ithead">Wave by wave</h4>'
       + '<p class="rkey">Weapon upgrade tier: <span style="--c:var(--r1)">I</span><span style="--c:var(--r2)">II</span><span style="--c:var(--r3)">III</span><span style="--c:var(--r4)">IV</span></p>'
       + '<div class="tablewrap"><table class="wtable"><thead><tr><th>Waves</th><th>Weapons</th><th>Stats</th><th>Items</th></tr></thead><tbody>'
-      + row("1&ndash;6", b.w[0], g.e) + row("7&ndash;12", b.w[1], g.m) + row("13&ndash;20", b.w[2], g.l)
+      + row("1&ndash;6", b.w[0], p[0]) + row("7&ndash;12", b.w[1], p[1]) + row("13&ndash;20", b.w[2], p[2])
       + '</tbody></table></div>'
       + itemTiers(g, i);
   }
@@ -1191,7 +1195,7 @@ tbody th{white-space:nowrap;font-family:var(--display);font-weight:400;font-size
     if(b.k==="m") add("melee"); else if(b.k==="r") add("ranged");
     if(/pet/i.test(b.x+" "+b.n)) add("pets");
     if(/explo/i.test(b.x+" "+b.n)) add("explosions");
-    [g.e[0], g.m[0], g.l[0]].join(", ").split(/,\s*/).forEach(function(s){
+    wavePlan(g, b).map(function(p){ return p[0]; }).join(", ").split(/,\s*/).forEach(function(s){
       STAT_TAGS.forEach(function(p){ if(s.indexOf(p[0])>=0 && !(p[0]==="Speed" && /Attack Speed/.test(s)) && !(p[0]==="Range" && /Ranged/.test(s))) add(p[1]); });
     });
     ["maxhp","armor","pct"].forEach(add);

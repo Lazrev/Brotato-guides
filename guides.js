@@ -363,7 +363,7 @@ avoid:"Mixing melee and ranged."},
 
 {n:"Survivor",p:"pd",t:"B",early:1,why:"Up to 8 weapons, but they only come from crates. Slow start, strong once crates flow.",
 traits:["Weapons come from crates, not the shop","Up to 8 weapons","Starts with 1 extra weapon","More trees and +25% crate chance","-25% materials","-2 HP from consumables"],u:"Pick up 10 crates in one run",r:"Boomerang",
-play:"Chase crates and trees. You can't choose weapons, so build general stats (%Damage, Attack Speed) that help whatever drops.",
+play:"Chase crates and trees. You can't choose weapons, so build general stats (%Damage, Attack Speed) that help whatever drops. If Pocket Factory shows up early, go Engineering instead: all those extra trees turn into turrets.",
 wpn:"Whatever crates give. Keep the best eight.",
 e:["Luck, Max HP, Speed","Bag, Lumberjack Shirt, Tree"],
 m:["%Damage, Attack Speed, Armor","Lootworm, Ashes (AT)"],
