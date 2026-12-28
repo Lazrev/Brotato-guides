@@ -115,6 +115,7 @@ button,input{font:inherit;color:inherit}
 .punl input{width:22px;height:22px;margin:0;accent-color:var(--accent);cursor:pointer}
 .punl input:disabled{cursor:default}
 .dzrow{display:flex;align-items:center;gap:4px}
+.kv dd .dzrow{margin-top:6px}
 .dzl{font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-right:4px}
 .dzrow button{min-width:36px;min-height:44px;padding:0;border:2px solid var(--edge);border-radius:8px;background:var(--bg);font-family:var(--display);font-size:1rem;cursor:pointer}
 .dzrow button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--surface)}
@@ -1320,6 +1321,26 @@ tbody th{white-space:nowrap;font-family:var(--display);font-weight:400;font-size
     return h + '</section>';
   }
 
+  // "My progress" on a guide: status line plus Danger buttons, so a win can be marked without leaving the page.
+  function guideProgress(g){
+    var d = danger(g), first = !tracked();  // the first mark switches on tracking, so say so
+    return '<span aria-live="polite">'+(hasChar(g) ? 'Unlocked' : tracked() ? 'Locked' : 'Not tracked yet')+(d>=0 ? ', won on Danger '+d : '')
+      + ' &middot; <a href="#progress">All characters</a></span>'
+      + '<div class="dzrow" role="group" aria-label="Highest Danger won with '+esc(g.n)+'"><span class="dzl" aria-hidden="true">Danger won</span>'
+      + [0,1,2,3,4,5].map(function(n){ return '<button type="button" data-gdz="'+n+'" aria-label="Danger '+n+'" aria-pressed="'+(n===d)+'">'+n+'</button>'; }).join("") + '</div>'
+      + (first ? '<p class="small">Marking a win starts tracking: characters you haven&rsquo;t marked will show as locked.</p>' : '');
+  }
+  app.addEventListener("click", function(e){
+    var b = e.target.closest && e.target.closest("[data-gdz]"); if(!b) return;
+    var g = byName(document.getElementById("guide-title").textContent), n = +b.getAttribute("data-gdz");
+    setDanger(g, danger(g)===n ? -1 : n);  // tapping the current value again clears it
+    document.getElementById("gprog").innerHTML = guideProgress(g);
+    var line = app.querySelector(".hero .line"), old = line.querySelector(".tag.dz"), lc = line.querySelector(".lockcard");
+    if(old) old.remove();
+    if(danger(g)>=0) line.insertBefore(document.createRange().createContextualFragment(dangerTag(g)), lc);
+    if(lc && hasChar(g)) lc.remove();
+    var nb = document.querySelector('#gprog [data-gdz="'+n+'"]'); if(nb) nb.focus();
+  });
   function renderGuide(g, bi){
     var prev = G[g.rank-2], next = G[g.rank];
     var nb = builds(g).length;
@@ -1342,8 +1363,7 @@ tbody th{white-space:nowrap;font-family:var(--display);font-weight:400;font-size
       + buildsSection(g, bi)
       + '<div class="grid2"><section class="card"><h3>Traits</h3><ul>'+g.traits.map(function(t){return '<li>'+turretMarks(esc(t))+'</li>';}).join("")+'</ul>'
       + '<dl class="kv"><dt>Unlock</dt><dd>'+esc(g.u)+'</dd>'+(g.r?'<dt>Win reward</dt><dd>'+esc(g.r)+'</dd>':'')
-      + '<dt>My progress</dt><dd>'+(hasChar(g) ? 'Unlocked' : tracked() ? 'Locked' : 'Not tracked yet')
-      + (danger(g)>=0 ? ', won on Danger '+danger(g) : '')+' &middot; <a href="#progress">Edit</a></dd></dl></section>'
+      + '<dt>My progress</dt><dd id="gprog">'+guideProgress(g)+'</dd></dl></section>'
       + '<section class="card"><h3>How to play</h3><p>'+esc(g.play)+'</p></section></div>'
       + '<section class="card avoid"><h3>Avoid</h3><p>'+esc(g.avoid)+'</p></section>'
       + deepSection(g)
